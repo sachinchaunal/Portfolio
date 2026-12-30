@@ -106,19 +106,221 @@
       transform: scale(1.1);
     }
 
-    @media screen and (orientation: portrait) {
-      body {
-        margin-left: 5%;
-        margin-right: 5%;
+    /* Responsive spacing: preserve the original palette, imagery and typography. */
+    :root {
+      --site-gutter: clamp(16px, 4vw, 24px);
+      --section-gap: clamp(40px, 5vw, 72px);
+      --content-gap: clamp(20px, 3vw, 32px);
+    }
+
+    #ftco-navbar .container,
+    #home-section .container,
+    #about-section > .container,
+    #resume-section > .container,
+    #project-section > .container,
+    #contact-section > .container {
+      padding-left: var(--site-gutter);
+      padding-right: var(--site-gutter);
+    }
+
+    #ftco-navbar,
+    #ftco-navbar.scrolled {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    #ftco-navbar .container { width: 100%; }
+
+    #home-section .slider-text { position: relative; }
+
+    #home-section .slider-text .one-forth .text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    #home-section .slider-text h1 {
+      margin: 0 !important;
+    }
+
+    #home-section #typing-animation {
+      display: block;
+      min-height: 1.4em;
+      line-height: 1.4;
+      width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      animation: none;
+    }
+
+    #home-section .slider-text .one-forth .text > p {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    #about-section,
+    #resume-section,
+    #project-section,
+    #contact-section {
+      padding-top: var(--section-gap);
+    }
+
+    #project-section { padding-bottom: var(--section-gap); }
+
+    #about-section > .container > .row > .row {
+      width: 100%;
+      margin-right: 0;
+      margin-left: 0;
+    }
+
+    #about-section .img-about .overlay { width: 100%; }
+
+    #about-section .about-info p { margin-bottom: 12px; }
+    #about-section .skill-mf .progress { margin: 6px 0 14px; }
+    #about-section .heading-section h2,
+    #resume-section .heading-section h2,
+    #project-section .heading-section h2,
+    #contact-section .heading-section h2 {
+      margin-bottom: 16px !important;
+    }
+
+    #about-section .heading-section ul.about-info {
+      margin-top: 16px !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    #about-section .col-md-6.col-lg-7 { padding-bottom: 0 !important; }
+    #about-section .counter-wrap .text p { margin-bottom: 12px !important; }
+    #about-section .counter-wrap .text p:last-child { margin-bottom: 0 !important; }
+
+    #resume-section > .container > .row:first-child,
+    #project-section > .container > .row:first-child,
+    #contact-section > .container > .row:first-child {
+      padding-bottom: 0 !important;
+      margin-bottom: var(--content-gap) !important;
+    }
+
+    #resume-section > .container > .row:first-child p,
+    #project-section > .container > .row:first-child p,
+    #contact-section > .container > .row:first-child p {
+      margin-bottom: 0;
+    }
+
+    #resume-section .resume-section-title { margin-bottom: 20px; }
+    #resume-section .resume-section-title + .row { margin-bottom: 12px; }
+    #resume-section .resume-wrap { margin-bottom: 24px; }
+    #resume-section .resume-wrap p.mt-4 { margin-top: 16px !important; }
+    #resume-section .row.justify-content-center.mt-5 { margin-top: 16px !important; }
+
+    /* The counters were already hidden; don't reserve space for them. */
+    #section-counter > .hid { display: none; }
+    #section-counter .ftco-hireme { margin-top: 0; padding: var(--section-gap) var(--site-gutter); }
+    #section-counter .ftco-hireme > .row { margin-left: 0; margin-right: 0; }
+
+    #contact-section .contact-info { margin-bottom: var(--content-gap) !important; }
+    #contact-section .box { padding: 20px 12px !important; }
+    #contact-section .box h3 { margin-bottom: 12px !important; }
+    #contact-section .box p { margin-bottom: 0; overflow-wrap: anywhere; }
+    #contact-section .ftco-footer-social { flex-wrap: wrap; gap: 10px; }
+    #contact-section .ftco-footer-social li { margin: 0; }
+
+    @media (min-width: 992px) {
+      #home-section { --hero-height: clamp(520px, 76vh, 700px); }
+      #home-section .home-slider,
+      #home-section .slider-item,
+      #home-section .slider-text { height: var(--hero-height); }
+
+      #home-section .slider-text .one-third {
+        width: 58%;
+        height: 100% !important;
+        background-position: center bottom !important;
       }
 
-      .order-md-last {
-        visibility: hidden;
+      #home-section .slider-text .one-forth {
+        width: 100%;
+        padding: 0;
+        margin: 0;
       }
 
-      .about-img img {
-        content: url("images/me.png");
+      #home-section .slider-text .one-forth .text {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+        max-width: 52%;
+        padding: 0 24px 0 0;
       }
+    }
+
+    @media (max-width: 991.98px) {
+      #ftco-navbar,
+      #ftco-navbar.scrolled {
+        position: sticky;
+        top: 0;
+        margin-top: 0 !important;
+      }
+
+      #ftco-navbar .navbar-brand,
+      #ftco-navbar.scrolled .navbar-brand {
+        font-size: clamp(19px, 5vw, 24px);
+        padding-top: .7rem;
+        padding-bottom: .7rem;
+      }
+
+      #ftco-navbar.scrolled .navbar-toggler { color: rgba(255, 255, 255, .6) !important; }
+      section[id] { scroll-margin-top: 72px; }
+
+      #home-section .home-slider,
+      #home-section .slider-item,
+      #home-section .slider-text {
+        height: auto;
+      }
+
+      #home-section .slider-text .one-third { display: none; }
+
+      #home-section .slider-text .one-forth {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        margin: 0;
+        padding: clamp(32px, 5vw, 48px) 15px 24px;
+        justify-content: center;
+        transform: none !important;
+      }
+
+      #home-section .slider-text .one-forth .text {
+        align-items: center;
+        gap: 12px;
+      }
+
+      #home-section #typing-animation {
+        font-size: clamp(20px, 5.5vw, 30px);
+      }
+
+      #home-section .slider-text .one-forth .text > p { justify-content: center; }
+      #home-section .slider-text .one-forth .text > p > a { padding-inline: clamp(14px, 4.5vw, 24px) !important; }
+
+      #about-section .about-img img { content: url("images/me.png"); }
+      #about-section .about-img { margin-bottom: 16px; }
+      #resume-section .resume-wrap { padding: 20px; }
+    }
+
+    @media (max-width: 767.98px) {
+      #about-section { padding-top: 24px; }
+      #about-section .about-img { overflow: hidden; }
+      #about-section .about-img img { display: block; margin-top: -12.8%; }
+      #about-section .col-md-6.col-lg-7 { padding-top: var(--content-gap); }
+      #about-section .heading-section { padding-left: 15px; padding-right: 15px; }
+      #about-section ul.about-info li span:first-child { width: 110px; flex-shrink: 0; }
+      #about-section ul.about-info li span:last-child { width: auto; min-width: 0; }
+      #resume-section .big-4 { font-size: clamp(30px, 8vw, 38px); }
+      #contact-section .contact-info .box { margin-bottom: 12px; }
     }
   </style>
 
@@ -203,7 +405,7 @@
 
                   // Start the typing animation loop
                   playTypingAnimation(typingTexts[0]);
-                </script><br><br>
+                </script>
                 <!-- <h2 class="d-flex" style="margin-bottom: 0">With over 0.1 years of experience</h2> -->
                 <!-- <br> -->
                 <p>
@@ -369,11 +571,10 @@
         </div>
       </div>
 
-      <div class="row">
+      <div class="row resume-section-title">
         <h1 class="big-4">Experience</h1>
         <div class="underline"></div>
       </div>
-      <br>
 
       <div class="row">
         <div class="col-md-6">
@@ -415,14 +616,10 @@
         </div>
       </div>
 
-      <br>
-      <br>
-
-      <div class="row">
+      <div class="row resume-section-title">
         <h1 class="big-4">Education</h1>
         <div class="underline"></div>
       </div>
-      <br>
 
       <div class="row">
         <div class="col-md-6">
@@ -494,7 +691,7 @@
             </div>
           </div>
         </div>
-      </div> <br>
+      </div>
 
     </div>
   </section>
@@ -536,7 +733,6 @@
             <h4>
               I love to code &amp; create awesome projects.
             </h4>
-            <br>
           </div>
         </div>
       </div>
@@ -650,6 +846,32 @@
     function gitClick() {
       window.location.href = 'https://github.com/sachinchaunal';
     }
+
+    // Keep the compact mobile navbar in flow and close it before scrolling.
+    const portfolioNavbar = document.getElementById('ftco-navbar');
+    portfolioNavbar.addEventListener('click', function (event) {
+      if (!window.matchMedia('(max-width: 991.98px)').matches) return;
+      const link = event.target.closest('#ftco-nav a[href^="#"]');
+      if (!link) return;
+      const destination = document.getElementById(link.hash.slice(1));
+      if (!destination) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      const menu = document.getElementById('ftco-nav');
+      const scrollToSection = () => {
+        window.scrollTo({
+          top: window.scrollY + destination.getBoundingClientRect().top - portfolioNavbar.offsetHeight,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
+      };
+
+      if (menu.classList.contains('show')) {
+        $(menu).one('hidden.bs.collapse', scrollToSection).collapse('hide');
+      } else {
+        scrollToSection();
+      }
+    }, true);
   </script>
 
 </body>
